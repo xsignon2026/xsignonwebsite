@@ -23,7 +23,8 @@ footer {
   background: var(--footer);
   border-top: 1px solid var(--d-line);
   color: var(--on-dark-mut);
-  padding: 60px 0 30px;
+  /* Extra room at the bottom so the floating Questions button never covers the legal links. */
+  padding: 60px 0 96px;
 }
 .foot-grid {
   display: grid;

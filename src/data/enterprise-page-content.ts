@@ -47,7 +47,7 @@ export const enterprisePageFallback: EnterprisePageContent = {
     {
       title: "Biometric-Only Authentication For A Global IT Enterprise",
       type: "Case study",
-      href: "/proof/case-it",
+      href: "/proof/biometric-only-authentication-global-it",
     },
     {
       title: "Back to Solutions",
