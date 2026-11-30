@@ -22,25 +22,29 @@ footer .logo .logo-img {
 }
 footer {
   background: var(--paper);
-  border-top: 4px solid var(--acc);
+  border-top: 1px solid var(--line);
   color: var(--gray);
+  /* Extra room at the bottom so the floating Questions button never covers the legal links. */
+  padding: 56px 0 96px;
 }
-.foot-top {
-  padding: 52px 0 40px;
+.foot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+  gap: 40px;
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 36px 32px;
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--d-line);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 24px;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 footer h4,
 footer h2 {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--acc-ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gray);
   margin: 0 0 16px;
 }
 footer ul {
@@ -49,12 +53,12 @@ footer ul {
   padding: 0;
 }
 footer li {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 footer li a {
   font-size: 15px;
   line-height: 1.45;
-  color: var(--gray);
+  color: var(--txt);
   /* An underline draws in from the left on hover. */
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition:
@@ -62,49 +66,30 @@ footer li a {
     background-size 0.25s var(--ease);
 }
 footer li a:hover {
-  color: var(--txt);
+  color: var(--acc);
   background-size: 100% 1px;
 }
-.foot-bottom {
-  background: var(--d1);
-  color: var(--on-dark-mut);
-  /* Extra room at the bottom so the floating Questions button never covers the legal links. */
-  padding: 30px 0 96px;
+.foot-address {
+  margin-top: 22px;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray);
 }
-.foot-base {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
+.foot-mail {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--txt);
+  transition: color 0.15s ease;
 }
-.foot-legal {
-  display: flex;
-  gap: 8px 20px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-}
-footer .foot-legal li {
-  margin: 0;
-}
-footer .foot-bottom a {
-  color: var(--on-dark-mut);
-}
-footer .foot-bottom a:hover {
-  color: #fff;
-}
-footer .foot-legal a {
-  font-size: 13px;
-}
-.foot-copy {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--on-dark-mut);
+.foot-mail:hover {
+  color: var(--acc);
 }
 .foot-social {
   display: flex;
   gap: 12px;
-  align-items: center;
+  margin-top: 22px;
 }
 footer .foot-social li {
   margin: 0;
@@ -112,34 +97,46 @@ footer .foot-social li {
 footer .foot-social a {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--d-line);
-  color: #fff;
+  border: 1px solid var(--line);
+  background-color: #fff;
   background-image: none;
+  color: var(--txt);
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
+    color 0.15s ease,
     transform 0.15s ease;
 }
 footer .foot-social a:hover {
-  color: #fff;
   background-image: none;
   background-color: var(--acc);
   border-color: var(--acc);
+  color: #fff;
   transform: translateY(-2px);
 }
+.foot-copy {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--gray);
+}
 
+@media (max-width: 900px) {
+  .foot-row {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
 @media (max-width: 760px) {
-  .foot-top {
-    padding-top: 40px;
+  footer {
+    padding-top: 44px;
   }
   .foot-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .foot-base {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }

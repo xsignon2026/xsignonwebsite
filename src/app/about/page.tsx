@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import React from "react";
 import { AboutHero } from "@/components/about/AboutHero";
 import { AboutPrinciples } from "@/components/about/AboutPrinciples";
@@ -9,7 +8,6 @@ import { PrototypeBehaviors } from "@/components/prototype/PrototypeBehaviors";
 import { ContactCta } from "@/components/common/ContactCta";
 import { SolutionPicture } from "@/components/common/SolutionPicture";
 import { getAboutContent } from "@/lib/about-content";
-import { getOpenJobs } from "@/lib/careers";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
@@ -38,7 +36,6 @@ const organizationJsonLd = {
 
 export default async function AboutPage(): Promise<React.JSX.Element> {
   const content = await getAboutContent();
-  const hasRoles = (await getOpenJobs()).length > 0;
   return (
     <div id="view-about">
       <script
@@ -99,28 +96,6 @@ export default async function AboutPage(): Promise<React.JSX.Element> {
       </section>
 
       <AboutTeam team={content.team} />
-
-      <section className="ab-sec ab-career" id="careers" data-nav="dark">
-        <div className="wrap">
-          <div className="ab-banner rv">
-            <div>
-              <h2 className="h2">{content.careers.title}</h2>
-              <p>{content.careers.text}</p>
-              {!hasRoles && <p className="ab-none">{content.careers.emptyNote}</p>}
-            </div>
-            <div className="ab-banner-cta">
-              {hasRoles && (
-                <Link className="btn btn-white" href="/careers">
-                  View open roles
-                </Link>
-              )}
-              <Link className={hasRoles ? "link-arrow" : "btn btn-white"} href="/contact">
-                Contact our team
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <ContactCta />
       <PrototypeBehaviors root="view-about" features={["reveal"]} />

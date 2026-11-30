@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AmsWheel } from "@/components/prototype/AmsWheel";
 import { ProductIcon } from "@/components/prototype/ProductVisuals";
-import { KeyFlow } from "@/components/prototype/KeyFlow";
 
 // Converted from the approved prototype by compare/gen_view.py. Interactive pieces are switched on by
 // PrototypeBehaviors (a port of the prototype's scripts). Edit the copy here, not the generator output format.
@@ -45,7 +44,6 @@ export function KeysView() {
                 hardware from order to replacement.
               </p>
             </div>
-            <KeyFlow />
             <div className="key-feature-grid">
               <article className="case-card key-main rv">
                 <div className="key-photo">

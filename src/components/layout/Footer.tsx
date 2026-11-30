@@ -21,19 +21,59 @@ const socials = [
   },
 ];
 
-// The site footer, in the style of a large enterprise footer: a lilac page with a red top line and the link columns,
-// then a dark violet band with the logo, legal links and copyright on the left and the social icons on the
-// right (src/styles/shell.css).
+// The site footer: the logo, address and social buttons on the left, the link columns on the right and the
+// copyright underneath on a plain page (src/styles/shell.css). The Legal group
+// from the content system is shown as the last column.
 export async function Footer() {
   const siteSettings = await getSiteSettingsData();
-  const isLegal = (title: string) => /^legal$/i.test(title);
-  const groups = siteSettings.footerGroups.filter((group) => !isLegal(group.title));
-  const legal = siteSettings.footerGroups.find((group) => isLegal(group.title));
+  const groups = siteSettings.footerGroups.map((group) => ({
+    ...group,
+    links: group.links.filter((item) => !/unsubscribe/i.test(item.label)),
+  }));
 
   return (
     <footer id="footer" data-nav="light">
-      <div className="foot-top">
-        <div className="wrap">
+      <div className="wrap">
+        <div className="foot-row">
+          <div className="foot-brand">
+            <Link className="logo" href="/" aria-label="XSignOn home">
+              <Image
+                className="logo-img"
+                src="/images/logo-light.png"
+                alt="XSignOn - Simplifying cybersecurity"
+                width={760}
+                height={198}
+              />
+            </Link>
+            <address className="foot-address">
+              XSignOn Corporation
+              <br />
+              3900 S Stonebridge Dr., Suite 1101
+              <br />
+              McKinney, TX 75070
+            </address>
+            <a className="foot-mail" href="mailto:info@xsignon.com">
+              info@xsignon.com
+            </a>
+            <ul className="foot-social" aria-label="Social media">
+              {socials.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="foot-grid">
             {groups.map((group) => (
               <div key={group.title}>
@@ -49,51 +89,9 @@ export async function Footer() {
             ))}
           </div>
         </div>
-      </div>
-
-      <div className="foot-bottom" data-nav="dark">
-        <div className="wrap foot-base">
-          <div className="foot-brand">
-            <Link className="logo" href="/" aria-label="XSignOn home">
-              <Image
-                className="logo-img"
-                src="/images/logo-dark.png"
-                alt="XSignOn - Simplifying cybersecurity"
-                width={760}
-                height={198}
-              />
-            </Link>
-            {legal && (
-              <ul className="foot-legal" aria-label="Legal">
-                {legal.links.map((item) => (
-                  <li key={item.label}>
-                    {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="foot-copy">
-              {siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}
-            </p>
-          </div>
-          <ul className="foot-social" aria-label="Social media">
-            {socials.map((s) => (
-              <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d={s.path} />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="foot-copy">
+          {siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}
+        </p>
       </div>
     </footer>
   );

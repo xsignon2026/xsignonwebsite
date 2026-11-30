@@ -19,7 +19,6 @@ export const siteSettingsFallback: SiteSettingsData = {
     {
       title: "Products",
       links: [
-        { label: "Our products", link: { linkType: "internal", href: "/products" } },
         { label: "PostureOne", link: { linkType: "internal", href: "/products/postureone" } },
         { label: "EvalOne", link: { linkType: "internal", href: "/products/evalone" } },
         { label: "XSense", link: { linkType: "internal", href: "/products/xsense" } },
@@ -29,11 +28,6 @@ export const siteSettingsFallback: SiteSettingsData = {
           link: { linkType: "internal", href: "/products/passwordless-keys" },
         },
         { label: "AMS", link: { linkType: "internal", href: "/products/ams" } },
-        {
-          label: "How XSignOn compares",
-          link: { linkType: "internal", href: "/products/compare" },
-        },
-        { label: "Proof", link: { linkType: "internal", href: "/products/proof" } },
         { label: "ROI Calculator", link: { linkType: "internal", href: "/roi-calculator" } },
       ],
     },
@@ -43,10 +37,6 @@ export const siteSettingsFallback: SiteSettingsData = {
         { label: "Solutions", link: { linkType: "internal", href: "/solutions" } },
         { label: "Enterprise", link: { linkType: "internal", href: "/enterprise" } },
         { label: "Our thinking", link: { linkType: "internal", href: "/thinking" } },
-        {
-          label: "Industry Thinking",
-          link: { linkType: "internal", href: "/thinking/industry" },
-        },
       ],
     },
     {
