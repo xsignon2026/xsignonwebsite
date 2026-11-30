@@ -1,0 +1,245 @@
+/*
+ * Site-wide motion (src/components/motion/SiteMotion.tsx). Only opacity and transform change, so the page
+ * never shifts. Everything is off for visitors who ask for reduced motion.
+ */
+.m-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+}
+.m-progress-bar {
+  height: 100%;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* A fade between pages. */
+#main-content[data-m-page] {
+  animation: m-page 0.45s var(--ease) both;
+}
+@keyframes m-page {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Hero words rise one after another. The text is visible the whole time, so nothing waits for script. */
+.m-w {
+  display: inline-block;
+  animation: m-rise 0.7s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes m-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(0.38em);
+  }
+}
+
+/* A short accent line draws in under each section heading. */
+html.m-on h2[data-m-line]::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: var(--acc);
+  transition: width 0.7s var(--ease) 0.15s;
+}
+html.m-on h2[data-m-line][data-m-center]::after {
+  margin-inline: auto;
+}
+html.m-on h2[data-m-line][data-m-in]::after {
+  width: 56px;
+}
+
+/* Cards that already reveal on scroll now arrive one after another. */
+html.js .rv.in {
+  transition-delay: calc(var(--rv-i, 0) * 80ms);
+}
+
+/* A soft light follows the pointer over the cards that carry data-spot. */
+html.m-on [data-spot]:hover {
+  background-image: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--acc-tint),
+    transparent 70%
+  );
+}
+
+/* The logo strip stops when someone points at it. */
+.marquee:hover .mq-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-progress {
+    display: none;
+  }
+  #main-content[data-m-page],
+  .m-w {
+    animation: none;
+  }
+  html.js .rv.in {
+    transition-delay: 0s;
+  }
+}
+
+/* The hero photo is a little larger than its frame, so the slow drift never shows an edge. */
+html.m-on .ph-image img[data-parallax] {
+  scale: 1.14;
+}
+
+/* Step lists: a line above the cards fills as the list is scrolled through. */
+html.m-on [data-m-steps] {
+  position: relative;
+}
+html.m-on [data-m-steps]::before,
+html.m-on [data-m-steps]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18px;
+  height: 3px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+html.m-on [data-m-steps]::before {
+  background: var(--line);
+}
+html.m-on [data-m-steps]::after {
+  background: var(--acc);
+  transform: scaleX(var(--m-p, 0));
+  transform-origin: 0 50%;
+}
+html.m-on [data-m-steps] .step-card .how-num {
+  transition: color 0.4s ease;
+}
+html.m-on [data-m-steps] .step-card.m-lit .how-num {
+  color: var(--acc);
+}
+
+/* Product bars fill when they come into view. */
+html.m-on .dbar .fill,
+html.m-on .snap-row .fill {
+  transform-origin: 0 50%;
+  transition: transform 1.1s var(--ease);
+}
+html.m-on .dbar:not([data-m-in]) .fill,
+html.m-on .snap-row:not([data-m-in]) .fill {
+  transform: scaleX(0);
+}
+html.m-on .dbar:nth-child(2) .fill,
+html.m-on .snap-row:nth-child(2) .fill {
+  transition-delay: 0.12s;
+}
+html.m-on .dbar:nth-child(3) .fill,
+html.m-on .snap-row:nth-child(3) .fill {
+  transition-delay: 0.24s;
+}
+
+/* Key verification: a signed request travels from the key to the server, then the check draws in. */
+.keyflow {
+  margin: 36px 0 0;
+  padding: 28px 24px 22px;
+  border-radius: var(--r);
+  background: var(--d1);
+  border: 1px solid var(--d-line);
+  color: var(--on-dark);
+  text-align: center;
+}
+.keyflow svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+.keyflow figcaption {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--on-dark-mut);
+}
+.kf-node {
+  fill: var(--d2);
+  stroke: rgba(108, 92, 231, 0.9);
+  stroke-width: 1.5;
+}
+.kf-node.srv {
+  stroke: var(--acc-ink-d);
+}
+.kf-label {
+  fill: var(--on-dark);
+  font-size: 13px;
+  text-anchor: middle;
+}
+.kf-line {
+  stroke: var(--d-line);
+  stroke-width: 2;
+}
+.kf-pk {
+  fill: var(--acc-ink-d);
+  opacity: 0;
+  animation: kf-travel 2.4s linear infinite;
+}
+.kf-pk:nth-of-type(2) {
+  animation-delay: 0.8s;
+}
+.kf-pk:nth-of-type(3) {
+  animation-delay: 1.6s;
+}
+.kf-check {
+  fill: none;
+  stroke: var(--on-dark);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 44;
+  animation: kf-check 4s var(--ease) infinite;
+}
+@keyframes kf-travel {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300px);
+    opacity: 0;
+  }
+}
+@keyframes kf-check {
+  0%,
+  55% {
+    stroke-dashoffset: 44;
+  }
+  75%,
+  92% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 44;
+  }
+}
+@media (max-width: 760px) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-pk {
+    animation: none;
+    opacity: 0;
+  }
+  .kf-check {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

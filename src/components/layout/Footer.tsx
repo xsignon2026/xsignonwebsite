@@ -21,8 +21,9 @@ const socials = [
   },
 ];
 
-// The site footer: brand, blurb and social icons on the left, link columns to the right, and a bottom
-// bar with the copyright and the legal links (src/styles/shell.css).
+// The site footer, in the style of a large enterprise footer: a light page, the link columns across the top,
+// a divider, then the logo with the legal links and copyright on the left and the social icons on the
+// right (src/styles/shell.css).
 export async function Footer() {
   const siteSettings = await getSiteSettingsData();
   const isLegal = (title: string) => /^legal$/i.test(title);
@@ -30,42 +31,9 @@ export async function Footer() {
   const legal = siteSettings.footerGroups.find((group) => isLegal(group.title));
 
   return (
-    <footer id="footer" data-nav="dark">
+    <footer id="footer" data-nav="light">
       <div className="wrap">
         <div className="foot-grid">
-          <div className="foot-brand">
-            <Link className="logo" href="/" aria-label="XSignOn home">
-              <Image
-                className="logo-img on-dark"
-                src="/images/logo-dark.png"
-                alt="XSignOn - Simplifying cybersecurity"
-                width={760}
-                height={198}
-              />
-            </Link>
-            <p className="blurb">
-              Identity, AI governance and quantum-safe security for regulated teams. McKinney,
-              Texas.
-            </p>
-            <ul className="foot-social" aria-label="Social media">
-              {socials.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d={s.path} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {groups.map((group) => (
             <div key={group.title}>
               <h2>{group.title}</h2>
@@ -79,17 +47,48 @@ export async function Footer() {
             </div>
           ))}
         </div>
+
         <div className="foot-base">
-          <span>{siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}</span>
-          {legal && (
-            <ul className="foot-legal" aria-label="Legal">
-              {legal.links.map((item) => (
-                <li key={item.label}>
-                  {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="foot-brand">
+            <Link className="logo" href="/" aria-label="XSignOn home">
+              <Image
+                className="logo-img"
+                src="/images/logo-light.png"
+                alt="XSignOn - Simplifying cybersecurity"
+                width={760}
+                height={198}
+              />
+            </Link>
+            {legal && (
+              <ul className="foot-legal" aria-label="Legal">
+                {legal.links.map((item) => (
+                  <li key={item.label}>
+                    {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="foot-copy">
+              {siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}
+            </p>
+          </div>
+          <ul className="foot-social" aria-label="Social media">
+            {socials.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

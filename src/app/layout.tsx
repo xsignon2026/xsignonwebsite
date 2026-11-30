@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { QuestionsWidget } from "@/components/layout/QuestionsWidget";
 import { WebVitals } from "@/components/common/WebVitals";
+import { SiteMotion } from "@/components/motion/SiteMotion";
 import { JsonLd } from "@/components/common/JsonLd";
 import { createOrganizationSchema } from "@/lib/schema-org";
 import { Inter } from "next/font/google";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <QuestionsWidget />
         <WebVitals />
+        <SiteMotion />
       </body>
     </html>
   );
