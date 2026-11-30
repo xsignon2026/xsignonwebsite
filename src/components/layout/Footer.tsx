@@ -21,15 +21,18 @@ const socials = [
   },
 ];
 
-// The site footer: the logo, address and social buttons on the left, the link columns on the right and the
-// copyright underneath on a plain page (src/styles/shell.css). The Legal group
-// from the content system is shown as the last column.
+// The site footer: the logo, address, email and social buttons on the left, the link columns on the right
+// and, underneath, the copyright with the legal links (src/styles/shell.css). The Legal group from the
+// content system is shown in the bottom line, not as a column.
 export async function Footer() {
   const siteSettings = await getSiteSettingsData();
-  const groups = siteSettings.footerGroups.map((group) => ({
-    ...group,
-    links: group.links.filter((item) => !/unsubscribe/i.test(item.label)),
-  }));
+  const isLegal = (title: string) => /^legal$/i.test(title);
+  const clean = <T extends { label: string }>(links: T[]) =>
+    links.filter((item) => !/unsubscribe/i.test(item.label));
+  const groups = siteSettings.footerGroups
+    .filter((group) => !isLegal(group.title))
+    .map((group) => ({ ...group, links: clean(group.links) }));
+  const legal = siteSettings.footerGroups.find((group) => isLegal(group.title));
 
   return (
     <footer id="footer" data-nav="light">
@@ -71,6 +74,24 @@ export async function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="mailto:info@xsignon.com" aria-label="Email XSignOn">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -89,9 +110,18 @@ export async function Footer() {
             ))}
           </div>
         </div>
-        <p className="foot-copy">
-          {siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}
-        </p>
+        <div className="foot-copy">
+          <span>{siteSettings.legalLine || "© 2026 XSignOn. All rights reserved."}</span>
+          {legal && (
+            <ul className="foot-legal" aria-label="Legal">
+              {clean(legal.links).map((item) => (
+                <li key={item.label}>
+                  {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </footer>
   );

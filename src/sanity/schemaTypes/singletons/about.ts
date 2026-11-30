@@ -235,6 +235,19 @@ export const about = defineType({
                   validation: (Rule) => Rule.max(200),
                 }),
                 defineField({
+                  name: "linkedin",
+                  title: "LinkedIn profile address (optional)",
+                  description:
+                    "The person's own profile, for example https://www.linkedin.com/in/name",
+                  type: "url",
+                  validation: (Rule) =>
+                    Rule.uri({ scheme: ["https"] }).custom((value) =>
+                      !value || /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//i.test(value)
+                        ? true
+                        : "Use a linkedin.com address",
+                    ),
+                }),
+                defineField({
                   name: "photo",
                   title: "Photo (square works best)",
                   type: "image",

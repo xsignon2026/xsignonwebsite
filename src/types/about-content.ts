@@ -13,4 +13,11 @@ export type AboutContent = {
   team: { title: string; emptyNote: string; members: TeamMember[] };
 };
 
-export type TeamMember = { name: string; role: string; bio: string; photo?: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio: string;
+  photo?: string;
+  /** The person's own LinkedIn profile address. The button shows only when this is set. */
+  linkedin?: string;
+};

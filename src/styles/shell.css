@@ -118,12 +118,27 @@ footer .foot-social a:hover {
   transform: translateY(-2px);
 }
 .foot-copy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 24px;
   margin: 28px 0 0;
   padding-top: 20px;
   border-top: 1px solid var(--line);
   text-align: center;
   font-size: 13px;
   color: var(--gray);
+}
+.foot-legal {
+  display: flex;
+  gap: 20px;
+}
+footer .foot-legal li {
+  margin: 0;
+}
+footer .foot-legal a {
+  font-size: 13px;
 }
 
 @media (max-width: 900px) {

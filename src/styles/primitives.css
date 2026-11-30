@@ -1450,7 +1450,7 @@ html.js .std-card[data-in] .std-item {
 .ab-team li {
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   align-items: start;
   column-gap: 26px;
   row-gap: 6px;
@@ -1462,7 +1462,7 @@ html.js .std-card[data-in] .std-item {
   text-align: left;
 }
 .ab-team-photo {
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
@@ -1499,6 +1499,32 @@ html.js .std-card[data-in] .std-item {
   font-size: 15px;
   line-height: 1.55;
   color: var(--gray);
+}
+.ab-team-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: start;
+  justify-self: start;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--txt);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.ab-team-in:hover {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  transform: translateY(-2px);
 }
 .ab-prod {
   display: grid;

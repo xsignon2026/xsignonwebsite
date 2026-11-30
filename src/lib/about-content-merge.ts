@@ -22,6 +22,12 @@ const safePhoto = (value: unknown): string | undefined =>
     ? value
     : undefined;
 
+// Only a LinkedIn address is accepted, so a mistyped or unrelated link never becomes a button.
+const safeLinkedIn = (value: unknown): string | undefined =>
+  hasText(value) && /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//i.test(value.trim())
+    ? value.trim()
+    : undefined;
+
 function pickMembers(
   data: AboutContent["team"]["members"] | null | undefined,
   fallback: AboutContent["team"]["members"],
@@ -33,6 +39,7 @@ function pickMembers(
       role: m.role.trim(),
       bio: hasText(m.bio) ? m.bio.trim() : "",
       photo: safePhoto(m.photo),
+      linkedin: safeLinkedIn(m.linkedin),
     }));
   return members.length > 0 ? members : fallback;
 }

@@ -12,7 +12,7 @@ export const ABOUT_QUERY = groq`
     team {
       title,
       emptyNote,
-      members[] { name, role, bio, "photo": photo.asset->url }
+      members[] { name, role, bio, linkedin, "photo": photo.asset->url }
     }
   }
 `;
