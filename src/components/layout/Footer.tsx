@@ -21,8 +21,8 @@ const socials = [
   },
 ];
 
-// The site footer, in the style of a large enterprise footer: a light page, the link columns across the top,
-// a divider, then the logo with the legal links and copyright on the left and the social icons on the
+// The site footer, in the style of a large enterprise footer: a lilac page with a red top line and the link columns,
+// then a dark violet band with the logo, legal links and copyright on the left and the social icons on the
 // right (src/styles/shell.css).
 export async function Footer() {
   const siteSettings = await getSiteSettingsData();
@@ -32,28 +32,32 @@ export async function Footer() {
 
   return (
     <footer id="footer" data-nav="light">
-      <div className="wrap">
-        <div className="foot-grid">
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h2>{group.title}</h2>
-              <ul>
-                {group.links.map((item) => (
-                  <li key={item.label}>
-                    {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <div className="foot-top">
+        <div className="wrap">
+          <div className="foot-grid">
+            {groups.map((group) => (
+              <div key={group.title}>
+                <h2>{group.title}</h2>
+                <ul>
+                  {group.links.map((item) => (
+                    <li key={item.label}>
+                      {item.link.href ? <Link href={item.link.href}>{item.label}</Link> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
 
-        <div className="foot-base">
+      <div className="foot-bottom" data-nav="dark">
+        <div className="wrap foot-base">
           <div className="foot-brand">
             <Link className="logo" href="/" aria-label="XSignOn home">
               <Image
                 className="logo-img"
-                src="/images/logo-light.png"
+                src="/images/logo-dark.png"
                 alt="XSignOn - Simplifying cybersecurity"
                 width={760}
                 height={198}
@@ -77,8 +81,8 @@ export async function Footer() {
               <li key={s.href}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
                   <svg
-                    width="20"
-                    height="20"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     aria-hidden="true"

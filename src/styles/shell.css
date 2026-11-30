@@ -1,6 +1,6 @@
 /*
- * The site footer: a light page with the link columns across the top, a divider, then the logo with the
- * legal links and copyright on the left and the social icons on the right. The header is in nav.css.
+ * The site footer: a lilac page with a red top line and the link columns, then a dark violet band with the
+ * logo, legal links and copyright on the left and the social icons on the right. The header is in nav.css.
  * Owned by the shell owner.
  */
 .logo {
@@ -21,25 +21,26 @@ footer .logo .logo-img {
   height: 44px;
 }
 footer {
-  background: var(--card);
-  border-top: 1px solid var(--line);
+  background: var(--paper);
+  border-top: 4px solid var(--acc);
   color: var(--gray);
-  /* Extra room at the bottom so the floating Questions button never covers the legal links. */
-  padding: 56px 0 96px;
+}
+.foot-top {
+  padding: 52px 0 40px;
 }
 .foot-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 36px 32px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--d-line);
 }
 footer h4,
 footer h2 {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
-  color: var(--txt);
+  color: var(--acc-ink);
   margin: 0 0 16px;
 }
 footer ul {
@@ -64,13 +65,18 @@ footer li a:hover {
   color: var(--txt);
   background-size: 100% 1px;
 }
+.foot-bottom {
+  background: var(--d1);
+  color: var(--on-dark-mut);
+  /* Extra room at the bottom so the floating Questions button never covers the legal links. */
+  padding: 30px 0 96px;
+}
 .foot-base {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
   flex-wrap: wrap;
-  padding-top: 32px;
 }
 .foot-legal {
   display: flex;
@@ -81,17 +87,23 @@ footer li a:hover {
 footer .foot-legal li {
   margin: 0;
 }
+footer .foot-bottom a {
+  color: var(--on-dark-mut);
+}
+footer .foot-bottom a:hover {
+  color: #fff;
+}
 footer .foot-legal a {
   font-size: 12px;
 }
 .foot-copy {
   margin: 8px 0 0;
   font-size: 12px;
-  color: var(--gray);
+  color: var(--on-dark-mut);
 }
 .foot-social {
   display: flex;
-  gap: 18px;
+  gap: 12px;
   align-items: center;
 }
 footer .foot-social li {
@@ -100,23 +112,28 @@ footer .foot-social li {
 footer .foot-social a {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  color: var(--txt);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--d-line);
+  color: #fff;
   background-image: none;
   transition:
-    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
     transform 0.15s ease;
 }
 footer .foot-social a:hover {
-  color: var(--acc);
+  color: #fff;
   background-image: none;
+  background-color: var(--acc);
+  border-color: var(--acc);
   transform: translateY(-2px);
 }
 
 @media (max-width: 760px) {
-  footer {
-    padding-top: 44px;
+  .foot-top {
+    padding-top: 40px;
   }
   .foot-grid {
     grid-template-columns: 1fr 1fr;

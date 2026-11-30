@@ -144,6 +144,8 @@ const CANONICAL_REDIRECTS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Hides the round "N" badge Next.js draws in the corner while developing. It never shows on the live site.
+  devIndicators: false,
   /* config options here */
   poweredByHeader: false,
   // The private PDFs are read from disk by the download route, so they must be shipped with it.
