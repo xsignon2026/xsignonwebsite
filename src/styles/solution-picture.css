@@ -116,8 +116,8 @@
   .sp-labels li {
     position: static;
     transform: none;
-    padding: 2px 7px;
-    font-size: 10px;
+    padding: 3px 8px;
+    font-size: 11px;
   }
 }
 /* Inside tiles that set their own size, the picture fills the tile. */

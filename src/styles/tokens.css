@@ -101,6 +101,30 @@
   --section-pad: 128px;
 }
 
+/* Large screens: the whole page scales up a little (text, buttons and spacing together) and the content
+   column widens, so a big monitor gets a bigger page instead of a small one in the middle. */
+@media (min-width: 1600px) {
+  html {
+    zoom: 1.1;
+  }
+}
+@media (min-width: 1920px) {
+  html {
+    zoom: 1.25;
+  }
+  :root {
+    --wrap: 1240px;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    zoom: 1.5;
+  }
+  :root {
+    --wrap: 1300px;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --wrap-pad: 20px;

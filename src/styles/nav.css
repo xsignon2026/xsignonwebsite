@@ -15,9 +15,9 @@
 }
 .nav2-bar {
   position: relative;
-  max-width: 1180px;
+  max-width: var(--wrap);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--wrap-pad);
   min-height: 72px;
   display: flex;
   align-items: center;
